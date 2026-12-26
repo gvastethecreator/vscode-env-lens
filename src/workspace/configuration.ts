@@ -16,7 +16,7 @@ const DEFAULT_EXCLUDES = Object.freeze([
   "**/out/**",
 ]);
 
-export interface EnvLensSettings {
+export interface EnvRollCallSettings {
   readonly exampleFile: string;
   readonly exampleFileIsValid: boolean;
   readonly validationEnabled: boolean;
@@ -48,15 +48,15 @@ const SETTING_KEYS = [
 ] as const;
 
 export async function setDefaultSettings(): Promise<void> {
-  await changeSettings("envLens", "ENV Lens", SETTING_KEYS, "defaults", true);
+  await changeSettings("envRollCall", "Env Roll Call", SETTING_KEYS, "defaults", true);
 }
 
 export async function resetSettings(): Promise<void> {
-  await changeSettings("envLens", "ENV Lens", SETTING_KEYS, "inherit", true);
+  await changeSettings("envRollCall", "Env Roll Call", SETTING_KEYS, "inherit", true);
 }
 
-export function readSettings(uri: vscode.Uri): EnvLensSettings {
-  const configuration = vscode.workspace.getConfiguration("envLens", uri);
+export function readSettings(uri: vscode.Uri): EnvRollCallSettings {
+  const configuration = vscode.workspace.getConfiguration("envRollCall", uri);
   const configuredExample = configuration.get<string>("exampleFile", DEFAULT_EXAMPLE_FILE).trim();
   const exampleFileIsValid = isSafeExampleFilename(configuredExample);
   const exampleFile = exampleFileIsValid ? configuredExample : DEFAULT_EXAMPLE_FILE;

@@ -15,13 +15,13 @@ const vsix = requested
   ? path.resolve(root, requested)
   : path.join(
       root,
-      (await readdir(root)).find((name) => /^env-lens(?:-.*)?\.vsix$/.test(name)) || "",
+      (await readdir(root)).find((name) => /^env-roll-call(?:-.*)?\.vsix$/.test(name)) || "",
     );
 if (!vsix.endsWith(".vsix")) {
-  throw new Error("Build the ENV Lens VSIX before running the packaged smoke test.");
+  throw new Error("Build the Env Roll Call VSIX before running the packaged smoke test.");
 }
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), "env-lens-vsix-"));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), "env-roll-call-vsix-"));
 const workspace = path.join(tempRoot, "workspace");
 await cp(path.join(root, "test-workspace"), workspace, { recursive: true });
 const dataDir = path.join(tempRoot, "data");

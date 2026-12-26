@@ -105,7 +105,7 @@ export class EnvCommandHandlers {
     const settings = readSettings(document.uri);
     if (!settings.exampleFileIsValid) {
       void vscode.window.showErrorMessage(
-        "envLens.exampleFile must be a dotenv basename without path separators.",
+        "envRollCall.exampleFile must be a dotenv basename without path separators.",
       );
       return undefined;
     }
@@ -142,14 +142,14 @@ export class EnvCommandHandlers {
       return;
     }
     if (!readSettings(document.uri).validationEnabled) {
-      void vscode.window.showInformationMessage("ENV Lens validation is disabled for this file.");
+      void vscode.window.showInformationMessage("Env Roll Call validation is disabled for this file.");
       return;
     }
     const diagnostics = await this.diagnostics.refreshNow(document);
     const count = diagnostics.length;
     void vscode.window.showInformationMessage(
       count === 0
-        ? `${uriBasename(document.uri)} has no ENV Lens problems.`
+        ? `${uriBasename(document.uri)} has no Env Roll Call problems.`
         : `${uriBasename(document.uri)} has ${count} ${plural(count, "problem")}.`,
     );
   }
@@ -191,7 +191,7 @@ export class EnvCommandHandlers {
         void vscode.window.showErrorMessage("A related dotenv file exceeds the 2 MiB analysis limit.");
       } else {
         this.logger.error("command.compare.failed");
-        void vscode.window.showErrorMessage("ENV Lens could not compare these files.");
+        void vscode.window.showErrorMessage("Env Roll Call could not compare these files.");
       }
     }
   }
@@ -344,7 +344,7 @@ export class EnvCommandHandlers {
         void vscode.window.showErrorMessage("A related dotenv file exceeds the 2 MiB analysis limit.");
       } else {
         this.logger.error("command.add-environment.failed");
-        void vscode.window.showErrorMessage("ENV Lens could not update the environment file.");
+        void vscode.window.showErrorMessage("Env Roll Call could not update the environment file.");
       }
     }
   }
@@ -390,14 +390,14 @@ export class EnvCommandHandlers {
           const folder = vscode.workspace.getWorkspaceFolder(document.uri);
           if (!folder) {
             void vscode.window.showErrorMessage(
-              "ENV Lens will not create an example file outside a workspace folder.",
+              "Env Roll Call will not create an example file outside a workspace folder.",
             );
             return;
           }
           target = vscode.Uri.joinPath(uriDirectory(document.uri), settings.exampleFile);
           if (!isUriInsideFolder(target, folder)) {
             void vscode.window.showErrorMessage(
-              "ENV Lens will not create an example file outside the active workspace folder.",
+              "Env Roll Call will not create an example file outside the active workspace folder.",
             );
             return;
           }
@@ -434,7 +434,7 @@ export class EnvCommandHandlers {
         void vscode.window.showErrorMessage("A related dotenv file exceeds the 2 MiB analysis limit.");
       } else {
         this.logger.error("command.add-missing.failed");
-        void vscode.window.showErrorMessage("ENV Lens could not update the example file.");
+        void vscode.window.showErrorMessage("Env Roll Call could not update the example file.");
       }
     }
   }

@@ -11,9 +11,9 @@ const filename = requested
   ? path.resolve(root, requested)
   : path.join(
       root,
-      (await readdir(root)).find((name) => /^env-lens(?:-.*)?\.vsix$/.test(name)) || "",
+      (await readdir(root)).find((name) => /^env-roll-call(?:-.*)?\.vsix$/.test(name)) || "",
     );
-assert.ok(filename.endsWith(".vsix"), "No ENV Lens VSIX found.");
+assert.ok(filename.endsWith(".vsix"), "No Env Roll Call VSIX found.");
 assert.ok((await stat(filename)).size < 5 * 1024 * 1024, "VSIX exceeds the 5 MB budget.");
 
 const { names, contents } = await inspect(filename);
@@ -43,7 +43,7 @@ for (const name of names) {
 }
 
 const manifest = JSON.parse(contents.get("extension/package.json").toString("utf8"));
-assert.equal(manifest.name, "env-lens");
+assert.equal(manifest.name, "env-roll-call");
 assert.equal(manifest.version, JSON.parse(await readFile(path.join(root, "package.json"), "utf8")).version);
 assert.equal(manifest.main, "./dist/node/extension.cjs");
 assert.equal(manifest.browser, "./dist/web/extension.cjs");

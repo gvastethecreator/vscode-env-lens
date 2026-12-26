@@ -148,7 +148,7 @@ function parseLine(
   const equals = text.indexOf("=", cursor);
   if (equals < 0) {
     errors.push(Object.freeze({
-      code: "env-lens/malformed-assignment",
+      code: "env-roll-call/malformed-assignment",
       range: freezeRange(problemStart, line.end),
     }));
     return;
@@ -160,7 +160,7 @@ function parseLine(
   const keyRange = freezeRange(line.start + keyStart, line.start + keyEnd);
   if (!isEnvKey(key)) {
     errors.push(Object.freeze({
-      code: "env-lens/invalid-key",
+      code: "env-roll-call/invalid-key",
       range: keyRange,
       key: key || undefined,
     }));
@@ -179,7 +179,7 @@ function parseLine(
     const close = closingQuoteOffset(text, valueStart, marker);
     if (close === undefined) {
       errors.push(Object.freeze({
-        code: "env-lens/unterminated-quote",
+        code: "env-roll-call/unterminated-quote",
         key,
         range: freezeRange(line.start + valueStart, line.end),
       }));
@@ -192,7 +192,7 @@ function parseLine(
         commentStart = tail;
       } else {
         errors.push(Object.freeze({
-          code: "env-lens/malformed-assignment",
+          code: "env-roll-call/malformed-assignment",
           key,
           range: freezeRange(line.start + close + 1, line.end),
         }));
@@ -236,7 +236,7 @@ function analyzeEntries(entries: readonly EnvEntry[], errors: EnvParseProblem[])
   for (const entry of entries) {
     if (definitions.has(entry.key)) {
       errors.push(Object.freeze({
-        code: "env-lens/duplicate-key",
+        code: "env-roll-call/duplicate-key",
         key: entry.key,
         range: entry.keyRange,
       }));
@@ -247,13 +247,13 @@ function analyzeEntries(entries: readonly EnvEntry[], errors: EnvParseProblem[])
     for (const reference of entry.references) {
       if (reference.key === entry.key) {
         errors.push(Object.freeze({
-          code: "env-lens/self-reference",
+          code: "env-roll-call/self-reference",
           key: reference.key,
           range: reference.range,
         }));
       } else if (!definitions.has(reference.key)) {
         errors.push(Object.freeze({
-          code: "env-lens/unresolved-reference",
+          code: "env-roll-call/unresolved-reference",
           key: reference.key,
           range: reference.range,
         }));

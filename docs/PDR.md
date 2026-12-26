@@ -1,14 +1,14 @@
-# PDR — ENV Lens
+# PDR — Env Roll Call
 
-Repo: `https://github.com/gvastethecreator/vscode-env-lens`
-Remote: public (`gvastethecreator/vscode-env-lens`)
+Repo: `https://github.com/gvastethecreator/vscode-env-roll-call`
+Remote: public (`gvastethecreator/vscode-env-roll-call`)
 
 ## Status
 Release candidate complete · Priority P0
 
 ## Product summary
 
-ENV Lens is a modern `.env` companion for VS Code. It keeps the low-friction syntax-highlighting experience users expect while adding lightweight diagnostics and synchronization workflows that reduce configuration mistakes across `.env`, `.env.example` and environment-specific variants.
+Env Roll Call is a modern `.env` companion for VS Code. It keeps the low-friction syntax-highlighting experience users expect while adding lightweight diagnostics and synchronization workflows that reduce configuration mistakes across `.env`, `.env.example` and environment-specific variants.
 
 ## Opportunity
 
@@ -76,12 +76,12 @@ Never expose values in diagnostic messages.
 
 ### Commands
 
-- `ENV Lens: Validate Current File`
-- `ENV Lens: Compare with Example`
-- `ENV Lens: Add Missing Keys to Example`
-- `ENV Lens: Add Missing Keys to Environment...`
-- `ENV Lens: Apply Factory Defaults...`
-- `ENV Lens: Reset to Inherited Settings...`
+- `Env Roll Call: Validate Current File`
+- `Env Roll Call: Compare with Example`
+- `Env Roll Call: Add Missing Keys to Example`
+- `Env Roll Call: Add Missing Keys to Environment...`
+- `Env Roll Call: Apply Factory Defaults...`
+- `Env Roll Call: Reset to Inherited Settings...`
 
 ### Code Actions
 
@@ -103,12 +103,12 @@ Settings:
 
 ```json
 {
-  "envLens.exampleFile": ".env.example",
-  "envLens.validation.enabled": true,
-  "envLens.validation.unresolvedReferences": true,
-  "envLens.validation.exampleDrift": true,
-  "envLens.files.include": ["**/.env", "**/.env.*"],
-  "envLens.files.exclude": [
+  "envRollCall.exampleFile": ".env.example",
+  "envRollCall.validation.enabled": true,
+  "envRollCall.validation.unresolvedReferences": true,
+  "envRollCall.validation.exampleDrift": true,
+  "envRollCall.files.include": ["**/.env", "**/.env.*"],
+  "envRollCall.files.exclude": [
     "**/node_modules/**",
     "**/.git/**",
     "**/dist/**",
@@ -238,7 +238,7 @@ Integration:
 
 ## Assets
 
-`media/icon-imagegen-source.png` retains the generated concept. `media/source/env-lens-approved.png` is the accepted crisp vectorized semi-3D native-alpha raster with a front-facing lens, three readable key-and-value rows, controlled gradient depth, and a thin transparent safety margin. `media/icon.png` and `media/icon-512.png` are rendered directly from that PNG; no SVG production path remains. `media/preview.png` is the real installed-extension capture, tightly cropped to the dotenv editor and Problems panel with a transparent outer edge.
+`media/icon-imagegen-source.png` retains the generated concept. `media/source/env-roll-call-approved.png` is the accepted crisp vectorized semi-3D native-alpha raster with a front-facing lens, three readable key-and-value rows, controlled gradient depth, and a thin transparent safety margin. `media/icon.png` and `media/icon-512.png` are rendered directly from that PNG; no SVG production path remains. `media/preview.png` is the real installed-extension capture, tightly cropped to the dotenv editor and Problems panel with a transparent outer edge.
 
 ## Acceptance criteria for v1
 
@@ -261,7 +261,7 @@ Integration:
 
 ## Naming/Marketplace keywords
 
-Working name: **ENV Lens**.
+Working name: **Env Roll Call**.
 
 Potential keywords: dotenv, env, environment variables, .env, config, validation, secrets, environment.
 
@@ -279,9 +279,9 @@ The two settings actions first ask for one scope. Apply Factory Defaults writes 
 
 Command identifiers:
 
-- `envLens.validateCurrentFile`: Validate Current File
-- `envLens.compareWithExample`: Compare with Example
-- `envLens.addMissingKeysToExample`: Add Missing Keys to Example
-- `envLens.setDefaults`: Apply Factory Defaults...
-- `envLens.resetSettings`: Reset to Inherited Settings...
-- `envLens.addMissingKeysToEnvironment`: Add Missing Keys to Environment...
+- `envRollCall.validateCurrentFile`: Validate Current File
+- `envRollCall.compareWithExample`: Compare with Example
+- `envRollCall.addMissingKeysToExample`: Add Missing Keys to Example
+- `envRollCall.setDefaults`: Apply Factory Defaults...
+- `envRollCall.resetSettings`: Reset to Inherited Settings...
+- `envRollCall.addMissingKeysToEnvironment`: Add Missing Keys to Environment...

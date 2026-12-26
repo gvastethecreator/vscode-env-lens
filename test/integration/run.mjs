@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { runTests } from "@vscode/test-electron";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), "env-lens-"));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), "env-roll-call-"));
 const workspace = path.join(tempRoot, "workspace");
 await cp(path.join(root, "test-workspace"), workspace, { recursive: true });
 const launchArgs = [

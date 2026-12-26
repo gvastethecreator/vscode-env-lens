@@ -29,10 +29,10 @@ async function waitForDiagnostics(
 }
 
 export async function run(): Promise<void> {
-  const extension = vscode.extensions.getExtension("gvastethecreator.env-lens");
-  assert(extension, "ENV Lens was not discovered in the web host.");
+  const extension = vscode.extensions.getExtension("gvastethecreator.env-roll-call");
+  assert(extension, "Env Roll Call was not discovered in the web host.");
   await extension.activate();
-  assert(extension.isActive, "ENV Lens did not activate in the web host.");
+  assert(extension.isActive, "Env Roll Call did not activate in the web host.");
 
   const folder = vscode.workspace.workspaceFolders?.[0];
   assert(folder, "The virtual test workspace did not open.");
@@ -44,9 +44,9 @@ export async function run(): Promise<void> {
 
   const diagnostics = await waitForDiagnostics(
     environment.uri,
-    "env-lens/missing-from-example",
+    "env-roll-call/missing-from-example",
   );
-  assert(diagnostics.some((diagnostic) => code(diagnostic) === "env-lens/duplicate-key"), "Duplicate diagnostic missing in web host.");
+  assert(diagnostics.some((diagnostic) => code(diagnostic) === "env-roll-call/duplicate-key"), "Duplicate diagnostic missing in web host.");
   assert(!JSON.stringify(diagnostics).includes("synthetic-local-value"), "A value leaked into web diagnostics.");
 
   const symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>(
@@ -56,7 +56,7 @@ export async function run(): Promise<void> {
   assert(symbols.some(({ name }) => name === "BASE_URL"), "Document Symbols failed in web host.");
 
   const drift = diagnostics.find((diagnostic) => (
-    code(diagnostic) === "env-lens/missing-from-example"
+    code(diagnostic) === "env-roll-call/missing-from-example"
     && environment.getText(diagnostic.range) === "ONLY_ALPHA"
   ));
   assert(drift, "The web host did not report example drift.");
@@ -68,7 +68,7 @@ export async function run(): Promise<void> {
   );
   const action = actions.find((candidate): candidate is vscode.CodeAction => (
     "command" in candidate
-    && candidate.command?.command === "envLens.addMissingKeysToExample"
+    && candidate.command?.command === "envRollCall.addMissingKeysToExample"
   ));
   assert(action?.command, "The web host did not return the safe example action.");
   await vscode.commands.executeCommand(

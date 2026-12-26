@@ -35,7 +35,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            vscode: "1.134.0"
+            vscode: "1.90.0"
           - os: ubuntu-latest
             vscode: stable
           - os: ubuntu-latest
@@ -91,6 +91,6 @@ jobs:
       - run: xvfb-run -a pnpm run test:vsix
       - uses: actions/upload-artifact@v7
         with:
-          name: env-lens-vsix
-          path: env-lens.vsix
+          name: env-roll-call-vsix
+          path: env-roll-call.vsix
           if-no-files-found: error

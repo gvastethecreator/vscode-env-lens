@@ -1,8 +1,8 @@
 {
-  "name": "env-lens",
-  "displayName": "ENV Lens",
+  "name": "env-roll-call",
+  "displayName": "Env Roll Call: Check Your .env Files",
   "description": "Validate dotenv files, compare env families, and add safe example placeholders.",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "packageManager": "pnpm@12.15.0",
   "publisher": "gvastethecreator",
   "author": {
@@ -19,12 +19,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gvastethecreator/vscode-env-lens.git"
+    "url": "https://github.com/gvastethecreator/vscode-env-roll-call.git"
   },
   "bugs": {
-    "url": "https://github.com/gvastethecreator/vscode-env-lens/issues"
+    "url": "https://github.com/gvastethecreator/vscode-env-roll-call/issues"
   },
-  "homepage": "https://github.com/gvastethecreator/vscode-env-lens#readme",
+  "homepage": "https://github.com/gvastethecreator/vscode-env-roll-call#readme",
   "keywords": [
     "dotenv",
     "env",
@@ -35,7 +35,7 @@
     "secrets"
   ],
   "engines": {
-    "vscode": "^1.134.0"
+    "vscode": "^1.90.0"
   },
   "categories": [
     "Programming Languages",
@@ -92,65 +92,65 @@
     ],
     "commands": [
       {
-        "command": "envLens.validateCurrentFile",
+        "command": "envRollCall.validateCurrentFile",
         "title": "Validate Current File",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       },
       {
-        "command": "envLens.compareWithExample",
+        "command": "envRollCall.compareWithExample",
         "title": "Compare with Example",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       },
       {
-        "command": "envLens.addMissingKeysToExample",
+        "command": "envRollCall.addMissingKeysToExample",
         "title": "Add Missing Keys to Example",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       },
       {
-        "command": "envLens.setDefaults",
+        "command": "envRollCall.setDefaults",
         "title": "Apply Factory Defaults...",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       },
       {
-        "command": "envLens.resetSettings",
+        "command": "envRollCall.resetSettings",
         "title": "Reset to Inherited Settings...",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       },
       {
-        "command": "envLens.addMissingKeysToEnvironment",
+        "command": "envRollCall.addMissingKeysToEnvironment",
         "title": "Add Missing Keys to Environment...",
-        "category": "ENV Lens"
+        "category": "Env Roll Call"
       }
     ],
     "configuration": {
-      "title": "ENV Lens",
+      "title": "Env Roll Call",
       "properties": {
-        "envLens.exampleFile": {
+        "envRollCall.exampleFile": {
           "type": "string",
           "default": ".env.example",
           "pattern": "^\\.env(?:\\.[A-Za-z0-9_-]+)+$",
           "scope": "resource",
           "description": "Dotenv basename used as the example file for the active env family."
         },
-        "envLens.validation.enabled": {
+        "envRollCall.validation.enabled": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Validate open dotenv files."
         },
-        "envLens.validation.unresolvedReferences": {
+        "envRollCall.validation.unresolvedReferences": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Report unresolved and direct self references."
         },
-        "envLens.validation.exampleDrift": {
+        "envRollCall.validation.exampleDrift": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Report key-name differences between related environment and example files."
         },
-        "envLens.files.include": {
+        "envRollCall.files.include": {
           "type": "array",
           "items": {
             "type": "string",
@@ -164,7 +164,7 @@
           "scope": "resource",
           "description": "Workspace-relative glob patterns used for bounded env-family discovery."
         },
-        "envLens.files.exclude": {
+        "envRollCall.files.exclude": {
           "type": "array",
           "items": {
             "type": "string",
@@ -189,8 +189,8 @@
     "compile": "tsc --noEmit && node esbuild.cjs",
     "watch": "node esbuild.cjs --watch",
     "package": "tsc --noEmit && node esbuild.cjs --production",
-    "vsix": "vsce package --no-dependencies --out env-lens.vsix",
-    "inspect:vsix": "node scripts/inspect-vsix.mjs env-lens.vsix",
+    "vsix": "vsce package --no-dependencies --out env-roll-call.vsix",
+    "inspect:vsix": "node scripts/inspect-vsix.mjs env-roll-call.vsix",
     "check-types": "tsc --noEmit",
     "test": "pnpm run test:unit",
     "test:unit": "node --test --experimental-strip-types src/**/*.test.ts",
@@ -206,7 +206,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
-    "@types/vscode": "1.134.0",
+    "@types/vscode": "1.90.0",
     "@types/yauzl": "3.4.0",
     "@vscode/test-electron": "3.1.0",
     "@vscode/test-web": "0.0.81",

@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const media = path.join(root, "media");
-const source = path.join(media, "source", "env-lens-approved.png");
+const source = path.join(media, "source", "env-roll-call-approved.png");
 const expected512 = await sharp(source).ensureAlpha().resize(512, 512, { fit: "contain" }).png().toBuffer();
 const expected256 = await sharp(source).ensureAlpha().resize(256, 256, { fit: "contain" }).png().toBuffer();
 assert.deepEqual(await readFile(path.join(media, "icon-512.png")), expected512, "media/icon-512.png is stale.");

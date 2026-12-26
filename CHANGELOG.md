@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.3] - 2026-12-25
+
+- Renamed the extension from ENV Lens (`env-lens`) to Env Roll Call (`env-roll-call`).
+- Lowered minimum VS Code compatibility (`engines.vscode` and `@types/vscode`) from `^1.134.0` to `^1.90.0` so Env Roll Call installs on older VS Code releases and VS Code-based editors (Cursor, Windsurf, VSCodium).
+
+## [0.1.2] - 2026-12-25
+
+- Updated README installation instructions and fixed the MIT license badge link for VS Code Marketplace pages.
+- Patched vulnerable development dependencies (`@azure/msal-node`, `koa`, `minimatch`, `parse5`, `semver`) and updated GitHub Actions workflows; packaged extension runtime code is unchanged.
+
 ## [0.1.1] - 2026-10-26
 
 - Refreshed README screenshots from the packaged extension running in stable VS Code.

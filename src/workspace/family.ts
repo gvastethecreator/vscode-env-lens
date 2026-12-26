@@ -5,7 +5,7 @@ import {
 } from "../core/filenames.ts";
 import {
   MAX_FAMILY_CANDIDATES,
-  type EnvLensSettings,
+  type EnvRollCallSettings,
 } from "./configuration.ts";
 import {
   sameDirectory,
@@ -161,7 +161,7 @@ export class EnvFamilyResolver implements vscode.Disposable {
 
   private async discoverUncached(
     folder: vscode.WorkspaceFolder,
-    settings: EnvLensSettings,
+    settings: EnvRollCallSettings,
     generation: number,
   ): Promise<readonly EnvFileDescriptor[]> {
     const found = new Map<string, EnvFileDescriptor>();
@@ -192,7 +192,7 @@ export class EnvFamilyResolver implements vscode.Disposable {
 
   async discover(
     folder: vscode.WorkspaceFolder,
-    settings: EnvLensSettings,
+    settings: EnvRollCallSettings,
     token?: vscode.CancellationToken,
   ): Promise<readonly EnvFileDescriptor[]> {
     const key = folder.uri.toString();
@@ -226,7 +226,7 @@ export class EnvFamilyResolver implements vscode.Disposable {
 
   async comparison(
     activeUri: vscode.Uri,
-    settings: EnvLensSettings,
+    settings: EnvRollCallSettings,
     token?: vscode.CancellationToken,
   ): Promise<ComparisonResolution> {
     const folder = vscode.workspace.getWorkspaceFolder(activeUri);
@@ -285,7 +285,7 @@ export class EnvFamilyResolver implements vscode.Disposable {
 
   async familyFiles(
     activeUri: vscode.Uri,
-    settings: EnvLensSettings,
+    settings: EnvRollCallSettings,
     token?: vscode.CancellationToken,
   ): Promise<readonly EnvFileDescriptor[]> {
     const folder = vscode.workspace.getWorkspaceFolder(activeUri);

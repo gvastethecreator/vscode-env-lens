@@ -19,7 +19,7 @@ function formatFields(fields: SafeLogFields): string {
 }
 
 export class SecretSafeLogger implements vscode.Disposable {
-  private readonly output = vscode.window.createOutputChannel("ENV Lens", { log: true });
+  private readonly output = vscode.window.createOutputChannel("Env Roll Call", { log: true });
 
   info(event: SafeLogEvent, fields: SafeLogFields = Object.freeze({})): void {
     const details = formatFields(fields);

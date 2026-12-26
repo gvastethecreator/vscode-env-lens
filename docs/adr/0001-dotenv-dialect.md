@@ -5,7 +5,7 @@ Date: 2026-09-02
 
 ## Context
 
-Dotenv parsers disagree on comments, escapes, interpolation, multiline values, and shell-like operators. ENV Lens needs deterministic editor feedback without pretending to execute a framework's runtime parser.
+Dotenv parsers disagree on comments, escapes, interpolation, multiline values, and shell-like operators. Env Roll Call needs deterministic editor feedback without pretending to execute a framework's runtime parser.
 
 ## Decision
 
@@ -23,4 +23,4 @@ Dotenv parsers disagree on comments, escapes, interpolation, multiline values, a
 
 ## Consequences
 
-The grammar and parser share a small, testable contract. Diagnostics stay stable and value-safe. Users who need framework-specific expansion still use that framework's validator; ENV Lens remains an editor companion, not a runtime dotenv implementation.
+The grammar and parser share a small, testable contract. Diagnostics stay stable and value-safe. Users who need framework-specific expansion still use that framework's validator; Env Roll Call remains an editor companion, not a runtime dotenv implementation.

@@ -30,7 +30,7 @@ export class EnvCompletionProvider implements vscode.CompletionItemProvider {
       seen.add(definition.key);
       const item = new vscode.CompletionItem(definition.key, vscode.CompletionItemKind.Variable);
       item.detail = `Defined in ${definition.origin}`;
-      item.documentation = "ENV Lens completes key names without exposing dotenv values.";
+      item.documentation = "Env Roll Call completes key names without exposing dotenv values.";
       item.insertText = definition.key;
       item.filterText = definition.key;
       item.sortText = definition.key;

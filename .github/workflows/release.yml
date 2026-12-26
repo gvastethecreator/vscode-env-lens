@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: env-lens-release
+  group: env-roll-call-release
   cancel-in-progress: false
 
 jobs:
@@ -51,7 +51,7 @@ jobs:
         run: node scripts/release-artifact.mjs record
       - uses: actions/upload-artifact@v7
         with:
-          name: env-lens-vsix
+          name: env-roll-call-vsix
           path: |
             *.vsix
             *.vsix.sha256
@@ -82,7 +82,7 @@ jobs:
           node-version: "22"
       - uses: actions/download-artifact@v8
         with:
-          name: env-lens-vsix
+          name: env-roll-call-vsix
       - name: Verify artifact and create GitHub Release
         run: node scripts/release-artifact.mjs publish-github
 
@@ -110,7 +110,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v8
         with:
-          name: env-lens-vsix
+          name: env-roll-call-vsix
       - name: Verify artifact, source and tag
         run: node scripts/release-artifact.mjs verify-remote
       - run: pnpm exec vsce publish --packagePath "${{ needs.prepare.outputs.vsix }}"
@@ -141,7 +141,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v8
         with:
-          name: env-lens-vsix
+          name: env-roll-call-vsix
       - name: Verify artifact, source and tag
         run: node scripts/release-artifact.mjs verify-remote
       - run: pnpm exec ovsx publish "${{ needs.prepare.outputs.vsix }}" --pat "$OVSX_PAT"

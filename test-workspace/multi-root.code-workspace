@@ -10,8 +10,8 @@
     }
   ],
   "settings": {
-    "envLens.validation.enabled": true,
-    "envLens.validation.unresolvedReferences": true,
-    "envLens.validation.exampleDrift": true
+    "envRollCall.validation.enabled": true,
+    "envRollCall.validation.unresolvedReferences": true,
+    "envRollCall.validation.exampleDrift": true
   }
 }

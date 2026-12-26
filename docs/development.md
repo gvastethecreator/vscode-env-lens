@@ -15,7 +15,7 @@ Use pnpm from the repository root. The lockfile and `pnpm-workspace.yaml` define
 | `pnpm run quality` | Run unit, grammar, type, build, and performance gates. |
 | `pnpm run test:integration` | Run the desktop Extension Host suite in an isolated copied workspace. |
 | `pnpm run test:web` | Run the browser Extension Host suite on a writable virtual filesystem. |
-| `pnpm run vsix` | Build `env-lens.vsix`. |
+| `pnpm run vsix` | Build `env-roll-call.vsix`. |
 | `pnpm run inspect:vsix` | Check package contents, manifest claims, size, and PNG metadata. |
 | `pnpm run test:vsix` | Install the VSIX in a clean profile and run the Extension Host suite. |
 

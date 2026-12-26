@@ -2,7 +2,7 @@
 
 Reviewed: 2026-09-03
 
-ENV Lens has no runtime npm dependencies. The Node and browser bundles contain the extension code only and leave the built-in `vscode` module external. The extension does not need a parser package, network client, telemetry SDK, native module, shell helper, or secret store at runtime.
+Env Roll Call has no runtime npm dependencies. The Node and browser bundles contain the extension code only and leave the built-in `vscode` module external. The extension does not need a parser package, network client, telemetry SDK, native module, shell helper, or secret store at runtime.
 
 ## Direct development dependencies
 

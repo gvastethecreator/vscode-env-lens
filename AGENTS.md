@@ -1,6 +1,6 @@
-# ENV Lens
+# Env Roll Call
 
-VS Code extension (`gvastethecreator.env-lens`). pnpm. TypeScript in `src/`. esbuild writes `dist/extension.js`.
+VS Code extension (`gvastethecreator.env-roll-call`). pnpm. TypeScript in `src/`. esbuild writes `dist/extension.js`.
 
 ## Commands
 
@@ -24,7 +24,7 @@ F5 (`Run Extension`) compiles, then opens `test-workspace/`.
 - No telemetry. Do not log secrets, clipboard bytes, or document contents.
 - Domain logic lives in `src/core/` with no `vscode` import.
 - Product contract: `docs/PDR.md`. Update it in the same change as behavior.
-- Do not write tickets under `docs/`. Local tickets: `.scratch/vscode-env-lens/issues/`.
+- Do not write tickets under `docs/`. Local tickets: `.scratch/vscode-env-roll-call/issues/`.
 - Do not commit, push, or rewrite git history unless the user asks.
 
 ## Agent skills

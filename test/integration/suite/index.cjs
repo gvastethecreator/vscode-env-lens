@@ -25,7 +25,7 @@ async function openEnv(folderName, basename) {
 }
 
 async function diagnosticsFor(document, expectedCode) {
-  return waitFor("ENV Lens diagnostics", () => {
+  return waitFor("Env Roll Call diagnostics", () => {
     const diagnostics = vscode.languages.getDiagnostics(document.uri);
     return diagnostics.some((diagnostic) => diagnosticCode(diagnostic) === expectedCode)
       ? diagnostics
@@ -71,7 +71,7 @@ async function verifyLanguageFeatures() {
 
 async function verifySafeCodeAction(environment, diagnostics) {
   const drift = diagnostics.find((diagnostic) => (
-    diagnosticCode(diagnostic) === "env-lens/missing-from-example"
+    diagnosticCode(diagnostic) === "env-roll-call/missing-from-example"
     && environment.getText(diagnostic.range) === "ONLY_ALPHA"
   ));
   assert.ok(drift, "Missing example drift diagnostic for ONLY_ALPHA.");
@@ -82,7 +82,7 @@ async function verifySafeCodeAction(environment, diagnostics) {
     vscode.CodeActionKind.QuickFix.value,
   );
   const action = actions.find(({ command }) => (
-    command?.command === "envLens.addMissingKeysToExample"
+    command?.command === "envRollCall.addMissingKeysToExample"
   ));
   assert.ok(action?.command, "Missing safe example Code Action.");
   await vscode.commands.executeCommand(
@@ -113,7 +113,7 @@ async function verifyBomAndCrlfMutation() {
   );
   const environment = await vscode.workspace.openTextDocument(environmentUri);
   await vscode.commands.executeCommand(
-    "envLens.addMissingKeysToExample",
+    "envRollCall.addMissingKeysToExample",
     environment.uri,
     ["NEW_BOM"],
   );
@@ -131,28 +131,28 @@ async function verifyBomAndCrlfMutation() {
 }
 
 async function run() {
-  const extension = vscode.extensions.getExtension("gvastethecreator.env-lens");
-  assert.ok(extension, "ENV Lens was not discovered.");
+  const extension = vscode.extensions.getExtension("gvastethecreator.env-roll-call");
+  assert.ok(extension, "Env Roll Call was not discovered.");
   await extension.activate();
   assert.equal(extension.isActive, true);
   assert.equal(vscode.workspace.workspaceFolders?.length, 2);
 
   const commands = await vscode.commands.getCommands(true);
   for (const id of [
-    "envLens.validateCurrentFile",
-    "envLens.compareWithExample",
-    "envLens.addMissingKeysToExample",
+    "envRollCall.validateCurrentFile",
+    "envRollCall.compareWithExample",
+    "envRollCall.addMissingKeysToExample",
   ]) {
     assert.ok(commands.includes(id), "Missing command: " + id);
   }
 
   const environment = await openEnv("alpha", ".env");
   assert.equal(environment.languageId, "dotenv");
-  const diagnostics = await diagnosticsFor(environment, "env-lens/missing-from-example");
+  const diagnostics = await diagnosticsFor(environment, "env-roll-call/missing-from-example");
   const codes = diagnostics.map(diagnosticCode);
-  assert.ok(codes.includes("env-lens/duplicate-key"));
-  assert.ok(codes.includes("env-lens/malformed-assignment"));
-  assert.ok(codes.includes("env-lens/missing-from-environment"));
+  assert.ok(codes.includes("env-roll-call/duplicate-key"));
+  assert.ok(codes.includes("env-roll-call/malformed-assignment"));
+  assert.ok(codes.includes("env-roll-call/missing-from-environment"));
   assert.equal(new Set(diagnostics.map((diagnostic) => (
     `${diagnosticCode(diagnostic)}:${diagnostic.range.start.line}:${diagnostic.range.start.character}:${diagnostic.message}`
   ))).size, diagnostics.length, "Diagnostics must not contain duplicates.");
@@ -171,8 +171,8 @@ async function run() {
   await vscode.window.showTextDocument(environment, { preview: false });
   await verifySafeCodeAction(environment, diagnostics);
 
-  await vscode.commands.executeCommand("envLens.compareWithExample", environment.uri);
-  await vscode.commands.executeCommand("envLens.validateCurrentFile", environment.uri);
+  await vscode.commands.executeCommand("envRollCall.compareWithExample", environment.uri);
+  await vscode.commands.executeCommand("envRollCall.validateCurrentFile", environment.uri);
 
   // Prompt stubs affect only the development extension API instance. Installed
   // smoke uses a separate runner extension; the full prompt cases run above that
@@ -188,7 +188,7 @@ async function run() {
   vscode.window.showQuickPick = async (items, options) => options?.canPickMany ? items.filter((item) => item.label === "GRILL_MISSING") : items[0];
   vscode.window.showWarningMessage = async (_message, _options, action) => action;
   try {
-    await vscode.commands.executeCommand("envLens.addMissingKeysToEnvironment", environment.uri);
+    await vscode.commands.executeCommand("envRollCall.addMissingKeysToEnvironment", environment.uri);
     assert.equal(environment.getText(), before + (before.endsWith("\n") ? "" : "\n") + "GRILL_MISSING=\n");
     assert.equal(environment.getText().includes("synthetic-example-value"), false);
     assert.equal(example.isDirty, true, "The source buffer was saved implicitly.");
@@ -199,7 +199,7 @@ async function run() {
       await exampleEditor.edit((builder) => builder.insert(new vscode.Position(0, 0), "# changed while choosing\n"));
       return items.filter((item) => item.label === "RACE_KEY");
     };
-    await vscode.commands.executeCommand("envLens.addMissingKeysToEnvironment", environment.uri);
+    await vscode.commands.executeCommand("envRollCall.addMissingKeysToEnvironment", environment.uri);
     assert.equal(environment.getText(), targetBefore, "A stale source snapshot was written.");
   } finally {
     vscode.window.showQuickPick = originalPicker;

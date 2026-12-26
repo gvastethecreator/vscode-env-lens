@@ -5,11 +5,11 @@ import type { EnvProblemCode } from "./model.ts";
 import { parseEnv } from "./parser.ts";
 
 const codes: readonly EnvProblemCode[] = [
-  "env-lens/malformed-assignment",
-  "env-lens/unterminated-quote",
-  "env-lens/duplicate-key",
-  "env-lens/unresolved-reference",
-  "env-lens/self-reference",
+  "env-roll-call/malformed-assignment",
+  "env-roll-call/unterminated-quote",
+  "env-roll-call/duplicate-key",
+  "env-roll-call/unresolved-reference",
+  "env-roll-call/self-reference",
 ];
 
 test("maps every problem code to concise English copy", () => {

@@ -2,12 +2,12 @@ export type EnvEol = "\n" | "\r\n" | "mixed";
 export type EnvQuote = "none" | "single" | "double";
 
 export type EnvProblemCode =
-  | "env-lens/invalid-key"
-  | "env-lens/malformed-assignment"
-  | "env-lens/unterminated-quote"
-  | "env-lens/duplicate-key"
-  | "env-lens/unresolved-reference"
-  | "env-lens/self-reference";
+  | "env-roll-call/invalid-key"
+  | "env-roll-call/malformed-assignment"
+  | "env-roll-call/unterminated-quote"
+  | "env-roll-call/duplicate-key"
+  | "env-roll-call/unresolved-reference"
+  | "env-roll-call/self-reference";
 
 export interface SourceRange {
   readonly start: number;

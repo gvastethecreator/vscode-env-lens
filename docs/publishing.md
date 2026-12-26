@@ -1,6 +1,6 @@
-# Publishing ENV Lens
+# Publishing Env Roll Call
 
-Extension id: `gvastethecreator.env-lens`.
+Extension id: `gvastethecreator.env-roll-call`.
 
 Publishing is a separate, controlled action. Do not publish until the release artifact passes every gate and the product owner explicitly approves the registry operation.
 
@@ -18,7 +18,7 @@ pnpm run inspect:vsix
 pnpm run test:vsix
 ```
 
-The fixed artifact name is `env-lens.vsix`. Record its SHA-256 hash after the final build. Do not rebuild between approval and upload.
+The fixed artifact name is `env-roll-call.vsix`. Record its SHA-256 hash after the final build. Do not rebuild between approval and upload.
 
 Before approval, confirm that the icon is transparent and clear at 32 px, the preview comes from the final running extension, README commands and settings match the manifest, and no dotenv file or source map is present in the archive.
 
@@ -42,7 +42,7 @@ Marketplace: upload the exact verified VSIX at [Marketplace management](https://
 Open VSX:
 
 ```powershell
-pnpm exec ovsx publish .\env-lens.vsix -p $env:OVSX_PAT
+pnpm exec ovsx publish .\env-roll-call.vsix -p $env:OVSX_PAT
 ```
 
 Never place a PAT in a command, an issue, a log, or a document.

@@ -22,12 +22,12 @@ import { EnvFamilyResolver } from "../workspace/family.ts";
 import { isDotenvDocument } from "./selector.ts";
 
 export const DIAGNOSTIC_CODES = Object.freeze({
-  ambiguousFamily: "env-lens/ambiguous-family",
-  fileTooLarge: "env-lens/file-too-large",
-  invalidConfiguration: "env-lens/invalid-configuration",
-  missingFromEnvironment: "env-lens/missing-from-environment",
-  missingFromExample: "env-lens/missing-from-example",
-  validationFailed: "env-lens/validation-failed",
+  ambiguousFamily: "env-roll-call/ambiguous-family",
+  fileTooLarge: "env-roll-call/file-too-large",
+  invalidConfiguration: "env-roll-call/invalid-configuration",
+  missingFromEnvironment: "env-roll-call/missing-from-environment",
+  missingFromExample: "env-roll-call/missing-from-example",
+  validationFailed: "env-roll-call/validation-failed",
 });
 
 function sourceRange(document: vscode.TextDocument, range: SourceRange): vscode.Range {
@@ -36,13 +36,13 @@ function sourceRange(document: vscode.TextDocument, range: SourceRange): vscode.
 
 function severity(problem: EnvParseProblem): vscode.DiagnosticSeverity {
   switch (problem.code) {
-    case "env-lens/invalid-key":
-    case "env-lens/malformed-assignment":
-    case "env-lens/unterminated-quote":
+    case "env-roll-call/invalid-key":
+    case "env-roll-call/malformed-assignment":
+    case "env-roll-call/unterminated-quote":
       return vscode.DiagnosticSeverity.Error;
-    case "env-lens/duplicate-key":
-    case "env-lens/unresolved-reference":
-    case "env-lens/self-reference":
+    case "env-roll-call/duplicate-key":
+    case "env-roll-call/unresolved-reference":
+    case "env-roll-call/self-reference":
       return vscode.DiagnosticSeverity.Warning;
   }
 }
@@ -55,7 +55,7 @@ function createDiagnostic(
 ): vscode.Diagnostic {
   const diagnostic = new vscode.Diagnostic(range, message, diagnosticSeverity);
   diagnostic.code = code;
-  diagnostic.source = "ENV Lens";
+  diagnostic.source = "Env Roll Call";
   return diagnostic;
 }
 
@@ -94,7 +94,7 @@ function deduplicateAndSort(diagnostics: readonly vscode.Diagnostic[]): readonly
 }
 
 export class DiagnosticsController implements vscode.Disposable {
-  private readonly collection = vscode.languages.createDiagnosticCollection("env-lens");
+  private readonly collection = vscode.languages.createDiagnosticCollection("env-roll-call");
   private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly runs = new Map<string, vscode.CancellationTokenSource>();
   private readonly disposables: vscode.Disposable[] = [];
@@ -110,7 +110,7 @@ export class DiagnosticsController implements vscode.Disposable {
       vscode.workspace.onDidChangeTextDocument(({ document }) => this.schedule(document)),
       vscode.workspace.onDidCloseTextDocument((document) => this.close(document)),
       vscode.workspace.onDidChangeConfiguration((event) => {
-        if (!event.affectsConfiguration("envLens")) {
+        if (!event.affectsConfiguration("envRollCall")) {
           return;
         }
         this.families.invalidate();
@@ -177,8 +177,8 @@ export class DiagnosticsController implements vscode.Disposable {
   ): vscode.Diagnostic[] {
     return parsed.errors
       .filter((problem) => unresolvedReferences || (
-        problem.code !== "env-lens/unresolved-reference"
-        && problem.code !== "env-lens/self-reference"
+        problem.code !== "env-roll-call/unresolved-reference"
+        && problem.code !== "env-roll-call/self-reference"
       ))
       .map((problem) => createDiagnostic(
         sourceRange(document, problem.range),
@@ -261,7 +261,7 @@ export class DiagnosticsController implements vscode.Disposable {
       if (!settings.exampleFileIsValid) {
         diagnostics.push(createDiagnostic(
           startRange(document),
-          "envLens.exampleFile must be a dotenv basename without path separators.",
+          "envRollCall.exampleFile must be a dotenv basename without path separators.",
           vscode.DiagnosticSeverity.Error,
           DIAGNOSTIC_CODES.invalidConfiguration,
         ));
@@ -297,7 +297,7 @@ export class DiagnosticsController implements vscode.Disposable {
             } else {
               diagnostics.push(createDiagnostic(
                 startRange(document),
-                "ENV Lens could not validate the related dotenv file.",
+                "Env Roll Call could not validate the related dotenv file.",
                 vscode.DiagnosticSeverity.Information,
                 DIAGNOSTIC_CODES.validationFailed,
               ));
@@ -321,7 +321,7 @@ export class DiagnosticsController implements vscode.Disposable {
       if (!run.token.isCancellationRequested && this.runs.get(key) === run) {
         const diagnostic = createDiagnostic(
           startRange(document),
-          "ENV Lens could not validate this file.",
+          "Env Roll Call could not validate this file.",
           vscode.DiagnosticSeverity.Information,
           DIAGNOSTIC_CODES.validationFailed,
         );

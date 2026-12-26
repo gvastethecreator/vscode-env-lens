@@ -70,9 +70,9 @@ test("supports forward references and reports duplicate, missing, and self refer
 
   assert.equal(parsed.eol, "\r\n");
   assert.deepEqual(parsed.errors.map(({ code, key }) => ({ code, key })), [
-    { code: "env-lens/duplicate-key", key: "A" },
-    { code: "env-lens/self-reference", key: "SELF" },
-    { code: "env-lens/unresolved-reference", key: "UNKNOWN" },
+    { code: "env-roll-call/duplicate-key", key: "A" },
+    { code: "env-roll-call/self-reference", key: "SELF" },
+    { code: "env-roll-call/unresolved-reference", key: "UNKNOWN" },
   ]);
 });
 
@@ -89,10 +89,10 @@ test("recovers after invalid lines and reports precise deterministic ranges", ()
 
   assert.deepEqual(parsed.entries.map(({ key }) => key), ["TRAIL", "VALID"]);
   assert.deepEqual(parsed.errors.map(({ code }) => code), [
-    "env-lens/invalid-key",
-    "env-lens/malformed-assignment",
-    "env-lens/unterminated-quote",
-    "env-lens/malformed-assignment",
+    "env-roll-call/invalid-key",
+    "env-roll-call/malformed-assignment",
+    "env-roll-call/unterminated-quote",
+    "env-roll-call/malformed-assignment",
   ]);
   assert.equal(source.slice(
     parsed.errors[0]?.range.start,

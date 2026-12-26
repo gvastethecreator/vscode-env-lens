@@ -1,8 +1,8 @@
 export const COMMANDS = Object.freeze({
-  addMissingKeysToEnvironment: "envLens.addMissingKeysToEnvironment",
-  validateCurrentFile: "envLens.validateCurrentFile",
-  compareWithExample: "envLens.compareWithExample",
-  addMissingKeysToExample: "envLens.addMissingKeysToExample",
-  resetSettings: "envLens.resetSettings",
-  setDefaults: "envLens.setDefaults",
+  addMissingKeysToEnvironment: "envRollCall.addMissingKeysToEnvironment",
+  validateCurrentFile: "envRollCall.validateCurrentFile",
+  compareWithExample: "envRollCall.compareWithExample",
+  addMissingKeysToExample: "envRollCall.addMissingKeysToExample",
+  resetSettings: "envRollCall.resetSettings",
+  setDefaults: "envRollCall.setDefaults",
 });

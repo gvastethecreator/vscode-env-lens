@@ -4,12 +4,12 @@ GitHub Issues and the linked GitHub Project hold live work state. Local Markdown
 
 ## Identity
 
-- Repository: `gvastethecreator/vscode-env-lens`
+- Repository: `gvastethecreator/vscode-env-roll-call`
 - Project owner: `gvastethecreator`
 - Project number: `25`
-- Project title: `ENV Lens`
+- Project title: `Env Roll Call`
 - Project URL: https://github.com/users/gvastethecreator/projects/25
-- Local root: `.scratch/vscode-env-lens/`
+- Local root: `.scratch/vscode-env-roll-call/`
 
 ## Authority
 
@@ -20,9 +20,9 @@ GitHub Issues and the linked GitHub Project hold live work state. Local Markdown
 
 ## Local layout
 
-- Spec: `.scratch/vscode-env-lens/spec.md` (`PRD.md` remains compatible).
-- Ticket mirrors: `.scratch/vscode-env-lens/issues/<NN>-<slug>.md`. Never under `docs/`.
-- Rejected requests: `.scratch/vscode-env-lens/out-of-scope/<concept>.md`.
+- Spec: `.scratch/vscode-env-roll-call/spec.md` (`PRD.md` remains compatible).
+- Ticket mirrors: `.scratch/vscode-env-roll-call/issues/<NN>-<slug>.md`. Never under `docs/`.
+- Rejected requests: `.scratch/vscode-env-roll-call/out-of-scope/<concept>.md`.
 - Execution state: `.scratch/planning/`.
 - Wayfinding mirrors: `.scratch/wayfinder/<effort-slug>/`.
 - Hygiene archive: `.scratch/archive/<YYYY-MM-DD>-<slug>/`. Unique leftover docs, not tickets.
@@ -64,14 +64,14 @@ Never create a second Issue because Project insertion, field editing, or local p
 Use exact identities from this document.
 
 ```powershell
-gh issue view <number> -R gvastethecreator/vscode-env-lens --json number,title,state,body,labels,assignees,comments,updatedAt,url
+gh issue view <number> -R gvastethecreator/vscode-env-roll-call --json number,title,state,body,labels,assignees,comments,updatedAt,url
 gh project view 25 --owner gvastethecreator --format json
 gh project field-list 25 --owner gvastethecreator --format json
 gh project item-list 25 --owner gvastethecreator --limit 200 --format json --field Status
 gh project item-add 25 --owner gvastethecreator --url <issue-url>
 gh project item-edit 25 --owner gvastethecreator --url <issue-url> --field Status --value Todo
-gh issue create -R gvastethecreator/vscode-env-lens --title <title> --body-file <path> --parent <parent-number> --blocked-by <number,number>
-gh issue edit <issue-number> -R gvastethecreator/vscode-env-lens --parent <parent-number> --add-blocked-by <number>
+gh issue create -R gvastethecreator/vscode-env-roll-call --title <title> --body-file <path> --parent <parent-number> --blocked-by <number,number>
+gh issue edit <issue-number> -R gvastethecreator/vscode-env-roll-call --parent <parent-number> --add-blocked-by <number>
 ```
 
 Status option ids:
